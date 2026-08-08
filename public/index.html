@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Developer Agents</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main>
+    <header><span class="eyebrow">MULTI-AGENT WORKSPACE</span><h1>Developer Agents</h1><p>Plan, build, run, and repair Node.js and Java code.</p></header>
+    <form id="run-form">
+      <label>Task<textarea name="task" placeholder="Fix the failing tests and explain the cause" required></textarea></label>
+      <div class="grid">
+        <label>Workspace<input name="workspace" value="." required></label>
+        <label>Language<select name="language"><option value="auto">Auto detect</option><option value="node">Node.js</option><option value="java">Java</option></select></label>
+      </div>
+      <button type="submit">Start agent run</button>
+    </form>
+    <section id="status" hidden><div class="status-line"><h2>Run activity</h2><span id="badge"></span></div><ol id="events"></ol><pre id="result"></pre></section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
