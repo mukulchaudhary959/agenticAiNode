@@ -2,6 +2,26 @@
 
 An Express.js application that coordinates specialized developer agents for Node.js and Java projects. The agents can inspect files, edit code, run builds/tests, diagnose failures, and retry fixes.
 
+## Project structure
+
+```text
+frontend/              Static browser application
+  index.html           Task form and run activity view
+  app.js               Calls the backend API and polls run status
+  styles.css           UI styling
+
+backend/               Server and agent runtime
+  src/server.js        Express API and static frontend hosting
+  src/orchestrator.js  OpenAI/tool execution loop
+  src/agents.js        Role-specific agent instructions
+  src/tools.js         Restricted workspace and command tools
+  src/openai.js        OpenAI Responses API client
+  src/cli.js           Command-line entry point
+  test/                Backend tests
+```
+
+The frontend is intentionally framework-free and is served by the backend. It communicates only through `/api/*` endpoints, so it can later be deployed separately by pointing it at a backend URL.
+
 ## Requirements
 
 - Node.js 20+

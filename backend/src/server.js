@@ -8,10 +8,15 @@ import { runDeveloperAgent } from "./orchestrator.js";
 loadEnv();
 const app = express();
 const runs = new Map();
-const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const frontendRoot = resolve(
+  dirname(fileURLToPath(import.meta.url)),
+  "..",
+  "..",
+  "frontend",
+);
 
 app.use(express.json({ limit: "1mb" }));
-app.use(express.static(resolve(root, "public")));
+app.use(express.static(frontendRoot));
 
 app.get("/api/health", (_request, response) => {
   response.json({ status: "ok", service: "developer-agents" });

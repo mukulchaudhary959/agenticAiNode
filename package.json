@@ -4,14 +4,14 @@
   "description": "Express.js application for running Node.js and Java developer agents.",
   "type": "module",
   "bin": {
-    "dev-agents": "./src/cli.js"
+    "dev-agents": "./backend/src/cli.js"
   },
   "scripts": {
-    "start": "node src/server.js",
-    "cli": "node src/cli.js",
-    "dev": "node --watch src/server.js",
-    "check": "node --check src/server.js && node --check src/cli.js && node --check src/orchestrator.js && node --check src/openai.js && node --check src/tools.js",
-    "test": "node --test"
+    "start": "node backend/src/server.js",
+    "cli": "node backend/src/cli.js",
+    "dev": "node --watch backend/src/server.js",
+    "check": "node --check backend/src/server.js && node --check backend/src/cli.js && node --check backend/src/orchestrator.js && node --check backend/src/openai.js && node --check backend/src/tools.js",
+    "test": "node --test backend/test"
   },
   "dependencies": {
     "express": "^5.1.0"
